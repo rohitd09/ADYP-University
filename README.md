@@ -26,6 +26,10 @@ pip install langchain-community pypdf
 pip install langchain-text-splitters
 pip install langchain-huggingface sentence-transformers
 pip install langchain-chroma
+pip install langchain-classic
+pip install ddgs
+pip install requests
+pip install gradio
 ```
 
 For `llm.py`, also install [Ollama](https://ollama.com/download) and download the model:
