@@ -18,7 +18,7 @@ def get_job_recommendation(what: str, salary_min: int):
     salary_min (int): minimum ANNUAL salary in Indian Rupees (INR) in 
     numbers only. Acceptable Input: 5000000, Unaccepatble: 50 LPA
     """
-    url = f"https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=d80bcc66&app_key=b7699592f71dec779839a2db23cfba72&results_per_page=5&what={what}&max_days_old=3&salary_min={salary_min}&permanent=1"
+    url = f"https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=[PLACEHOLDER]&app_key=[PLACEHOLDER]&results_per_page=5&what={what}&max_days_old=3&salary_min={salary_min}&permanent=1"
 
     response = requests.get(url)
     return response.json()
