@@ -43,5 +43,5 @@ def get_resume_data(query: str):
     response = vector_store.similarity_search(query)
     return response
 
-res = get_resume_data.invoke({"query": "SKILLS"})
-print(res)
+# res = get_resume_data.invoke({"query": "SKILLS"})
+# print(res)
