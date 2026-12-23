@@ -31,4 +31,19 @@ def run_agent():
 
     return response
 
-run_agent()
+# run_agent()
+
+import gradio as gr
+
+def deploy_agent():
+    with gr.Blocks(title="Career Match Agent") as iface:
+        gr.Markdown("## Career Match Agent")
+
+        find_jobs_btn = gr.Button("Find Jobs", variant="primary")
+        output = gr.Textbox(label="AI Answer", lines=20)
+
+        find_jobs_btn.click(fn=run_agent, outputs=output)
+
+    iface.launch()
+
+deploy_agent()
