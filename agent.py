@@ -27,9 +27,9 @@ def run_agent():
         {"messages": [{"role": "user", "content": user_prompt}]}
     )
 
-    print("RAW RESPONSE\n", response)
+    # print("RAW RESPONSE\n", response)
 
-    return response
+    return response["messages"][-1].content
 
 # run_agent()
 
