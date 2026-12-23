@@ -23,14 +23,25 @@ def get_job_recommendation(what: str, salary_min: int):
     response = requests.get(url)
     return response.json()
 
-print(get_job_recommendation.invoke({"what": "software", "salary_min": 1000000}))
-print("\n----------------------------------------\n")
-print(get_job_recommendation.description)
-print("\n----------------------------------------\n")
-print(get_job_recommendation.args)
+# print(get_job_recommendation.invoke({"what": "software", "salary_min": 1000000}))
+# print("\n----------------------------------------\n")
+# print(get_job_recommendation.description)
+# print("\n----------------------------------------\n")
+# print(get_job_recommendation.args)
 
-def get_resume_data():
-    pass
+from rag import vector_store
 
-# res=web_search_tool.invoke("GPT-6.3 Astra")
-# print(res)
+@tool
+def get_resume_data(query: str):
+    """
+    Retrieves chunks of the candidates resume via similarity search
+
+    Input:
+    query (str)- A resume TOPIC, eg Skills, Experience, Education.
+    The topic shuld be resume relevant not an instruction or judgement.
+    """
+    response = vector_store.similarity_search(query)
+    return response
+
+res = get_resume_data.invoke({"query": "SKILLS"})
+print(res)

@@ -37,5 +37,5 @@ def ask_query(query):
     )
     print(chain.invoke(query))
 
-query = input("Enter Your Query: ")
-ask_query(query)
+# query = input("Enter Your Query: ")
+# ask_query(query)
